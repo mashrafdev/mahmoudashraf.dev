@@ -19,7 +19,7 @@
 
     {% with guestbook_editor_presets.0 as default %}
       {# Preview + submit travel together: a sticky sidebar on desktop, a compact bottom bar with a preview sheet on phones. #}
-      <aside class="sticky bottom-0 z-30 -mx-4 grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-t border-neutral-700 bg-darker px-4 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:-mx-6 sm:px-6 lg:sticky lg:top-28 lg:bottom-auto lg:z-10 lg:mx-0 lg:flex lg:flex-col lg:gap-3 lg:border lg:p-4 lg:shadow-xl"
+      <aside class="sticky bottom-0 z-30 -mx-4 grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-t border-neutral-700 bg-darker px-4 py-2 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:-mx-6 sm:px-6 lg:sticky lg:top-28 lg:bottom-auto lg:z-10 lg:mx-0 lg:flex lg:flex-col lg:gap-3 lg:border lg:p-4 lg:shadow-xl"
              aria-label="Live preview and submit">
         <button @click="togglePreviewVisibility"
                 :aria-expanded="isPreviewVisible"
