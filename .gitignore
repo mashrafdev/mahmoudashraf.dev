@@ -184,3 +184,7 @@ cython_debug/
 backups/
 
 AGENTS.md
+.agents
+skills-lock.json
+audit/
+PRD.md
