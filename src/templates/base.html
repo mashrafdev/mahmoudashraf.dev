@@ -57,20 +57,41 @@
             type="font/woff2"
             crossorigin>
 
-      {% if not page %}
+      {# Non-Wagtail routes (search, 404, auth) still get a complete title and description. #}
+      {% if not self.seo_pagetitle %}
+        {% firstof page_title page.title "Mahmoud Ashraf" as document_title %}
         <title>
-          {% block title %}
-            Mahmoud Ashraf
-          {% endblock title %}
+          {% block title %}{{ document_title }}{% endblock title %}
         </title>
         <meta name="description"
               content="{% block description %}
-                         Mahmoud Ashraf — Frontend Engineer from Alexandria, Egypt. I craft fast, accessible, and user-focused web experiences.
+                         {% firstof page_description page.search_description 'Mahmoud Ashraf — Frontend Engineer from Alexandria, Egypt. I craft fast, accessible, and user-focused web experiences.' %}
                        {% endblock description %}">
         <meta name="author"
               content="{% block author %}
                          Mahmoud Ashraf
                        {% endblock author %}">
+
+        {% if page_noindex %}
+          <meta name="robots" content="noindex, follow">
+        {% endif %}
+        {% if page_canonical_url %}
+          <link rel="canonical" href="{{ page_canonical_url }}">
+        {% endif %}
+
+        {% if page_title %}
+          <meta property="og:title" content="{{ page_title }}">
+          <meta property="og:description" content="{{ page_description }}">
+          <meta property="og:site_name"
+                content="{{ page_site_name|default:'Mahmoud Ashraf' }}">
+          <meta property="og:type" content="website">
+          {% if page_canonical_url %}
+            <meta property="og:url" content="{{ page_canonical_url }}">
+          {% endif %}
+          <meta name="twitter:card" content="summary">
+          <meta name="twitter:title" content="{{ page_title }}">
+          <meta name="twitter:description" content="{{ page_description }}">
+        {% endif %}
       {% endif %}
 
       {# Keywords #}
@@ -140,7 +161,10 @@
     {% endif %}
 
     {# Avoid exposing an empty complementary landmark when no template fills the block. #}
-    <aside class="fixed left-4 bottom-4 max-w-xs z-10 bg-darker empty:hidden">{% block aside %}{% endblock aside %}</aside>
+    <aside class="fixed left-4 bottom-4 max-w-xs z-10 bg-darker empty:hidden">
+      {% block aside %}
+      {% endblock aside %}
+    </aside>
 
     <div class="min-h-full flex flex-col max-w-6xl mx-auto">
       {% if not request.htmx %}

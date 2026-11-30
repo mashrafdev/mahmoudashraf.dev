@@ -1,7 +1,9 @@
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase, override_settings
+from wagtail.models import Page, Site
 from wagtail.rich_text import RichText
 
 from src.base.blocks.text import HeadingBlock
+from src.home.models import HomePage
 
 
 class HeadingBlockAnchorTests(SimpleTestCase):
@@ -32,3 +34,77 @@ class HeadingBlockAnchorTests(SimpleTestCase):
 
         self.assertNotIn("<a ", html)
         self.assertIn("Alacritty", html)
+
+
+@override_settings(
+    STORAGES={
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    }
+)
+class NonWagtailMetadataTests(TestCase):
+    """Search and 404 render full document metadata without a Wagtail SEO page."""
+
+    @classmethod
+    def setUpTestData(cls):
+        root = Page.get_first_root_node()
+
+        cls.home = HomePage(title="Home", slug="test-home", introduction="")
+        root.add_child(instance=cls.home)
+        cls.home.save_revision().publish()
+
+        site = Site.objects.get(is_default_site=True)
+        site.hostname = "testserver"
+        site.site_name = "Mahmoud Ashraf"
+        site.root_page = cls.home
+        site.save()
+
+    def test_search_results_have_title_and_metadata(self):
+        response = self.client.get("/search/", {"q": "rust"})
+        self.assertEqual(response.status_code, 200)
+        html = response.content.decode()
+
+        self.assertEqual(html.count("<title>"), 1)
+        self.assertRegex(html, r"<title>\s*Search: rust — Mahmoud Ashraf\s*</title>")
+        self.assertIn('content="noindex, follow"', html)
+        self.assertIn('rel="canonical"', html)
+        self.assertIn('name="description"', html)
+        self.assertIn('property="og:title" content="Search: rust — Mahmoud Ashraf"', html)
+        self.assertIn('name="twitter:title" content="Search: rust — Mahmoud Ashraf"', html)
+
+    def test_search_without_query_has_title_and_metadata(self):
+        response = self.client.get("/search/")
+        self.assertEqual(response.status_code, 200)
+        html = response.content.decode()
+
+        self.assertEqual(html.count("<title>"), 1)
+        self.assertRegex(html, r"<title>\s*Search — Mahmoud Ashraf\s*</title>")
+        self.assertIn('content="noindex, follow"', html)
+        self.assertIn('name="description"', html)
+
+    def test_search_title_uses_configured_site_name(self):
+        site = Site.objects.get(is_default_site=True)
+        site.site_name = "Example Site"
+        site.save()
+
+        response = self.client.get("/search/")
+        self.assertIn("Search — Example Site", response.content.decode())
+
+    def test_404_has_title_and_metadata_without_canonical(self):
+        response = self.client.get("/test404/")
+        self.assertEqual(response.status_code, 404)
+        html = response.content.decode()
+
+        self.assertEqual(html.count("<title>"), 1)
+        self.assertRegex(html, r"<title>\s*404 – Page not found — Mahmoud Ashraf\s*</title>")
+        self.assertIn('content="noindex, follow"', html)
+        self.assertNotIn('rel="canonical"', html)
+        self.assertIn('name="description"', html)
+        self.assertIn('property="og:title"', html)
+
+    def test_wagtail_page_title_is_not_duplicated(self):
+        response = self.client.get("/")
+        html = response.content.decode()
+
+        self.assertEqual(html.count("<title>"), 1)
+        self.assertIn("<title>Home — Mahmoud Ashraf</title>", html)

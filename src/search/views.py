@@ -6,6 +6,7 @@ from wagtail.contrib.search_promotions.models import Query
 from wagtail.models import Page
 
 from src.base.models import DummyPage
+from src.base.seo import page_meta
 from src.pagination.mixins import PaginatedArchiveMixin
 
 
@@ -63,6 +64,18 @@ class SearchView(PaginatedArchiveMixin, View):
             {
                 "type": "search",
                 "page": page,
+                **page_meta(
+                    request,
+                    title=f"Search: {search_query}" if search_query else "Search",
+                    description=(
+                        f"Search results for “{search_query}” across Mahmoud Ashraf's "
+                        "blog, notes, projects, and photos."
+                        if search_query
+                        else "Search Mahmoud Ashraf's blog, notes, projects, and photos."
+                    ),
+                    noindex=True,
+                    canonical=True,
+                ),
                 "empty_state_message": (
                     f"No results found for '{search_query}'."
                     if search_query and total_results == 0

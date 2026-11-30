@@ -4,6 +4,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET
 
 from src.base.models import DummyPage
+from src.base.seo import page_meta
 
 robots_txt_content = """\
 User-agent: *
@@ -22,7 +23,20 @@ def error_404_view(request, exception=None):
         seo_title=_("404 – Page not found"),
     )
 
-    return render(request, "404.html", {"page": page}, status=404)
+    context = {
+        "page": page,
+        **page_meta(
+            request,
+            title=_("404 – Page not found"),
+            description=_(
+                "The page you were looking for doesn't exist or has been moved. "
+                "Go back home or search the site."
+            ),
+            noindex=True,
+        ),
+    }
+
+    return render(request, "404.html", context, status=404)
 
 
 def error_500_view(request, exception=None):
