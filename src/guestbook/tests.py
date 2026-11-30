@@ -1,0 +1,58 @@
+from importlib import import_module
+
+from django.apps import apps
+from django.test import TestCase, override_settings
+from wagtail.models import Page, Site
+
+from src.guestbook.models import GuestbookFormPage, GuestbookIndexPage
+from src.home.models import HomePage
+
+site_name_fix = import_module("src.base.migrations.0014_fix_site_name_typo")
+guestbook_title_fix = import_module("src.guestbook.migrations.0016_fix_guestbook_form_page_title")
+
+
+@override_settings(
+    STORAGES={
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    }
+)
+class PageTitleSmokeTests(TestCase):
+    """Regression coverage for the wrong site name and "new" guestbook title."""
+
+    @classmethod
+    def setUpTestData(cls):
+        root = Page.get_first_root_node()
+
+        cls.home = HomePage(title="Home", slug="test-home", introduction="")
+        root.add_child(instance=cls.home)
+        cls.home.save_revision().publish()
+
+        cls.site = Site.objects.get(is_default_site=True)
+        cls.site.hostname = "testserver"
+        cls.site.site_name = "Mahmod Ashraf"
+        cls.site.root_page = cls.home
+        cls.site.save()
+
+        cls.guestbook = GuestbookIndexPage(title="Guestbook", slug="guestbook")
+        cls.home.add_child(instance=cls.guestbook)
+        cls.guestbook.save_revision().publish()
+
+        cls.guestbook_form = GuestbookFormPage(title="new", slug="new")
+        cls.guestbook.add_child(instance=cls.guestbook_form)
+        cls.guestbook_form.save_revision().publish()
+
+    def test_data_fixes_render_correct_titles(self):
+        site_name_fix.fix_site_name(apps, None)
+        guestbook_title_fix.fix_guestbook_form_page_title(apps, None)
+
+        home_response = self.client.get("/")
+        self.assertContains(home_response, "<title>Home — Mahmoud Ashraf</title>")
+        self.assertNotContains(home_response, "Mahmod Ashraf")
+
+        guestbook_response = self.client.get("/guestbook/new/")
+        self.assertContains(
+            guestbook_response,
+            "<title>Sign the Guestbook — Mahmoud Ashraf</title>",
+        )
+        self.assertNotContains(guestbook_response, "<title>new")
