@@ -95,7 +95,9 @@ Alpine.data('guestbookEditor', () => {
       });
     },
 
-    isPreviewVisible: true,
+    // The live preview starts collapsed on phones so it does not cover the
+    // message field; larger screens keep the existing side-by-side layout.
+    isPreviewVisible: window.matchMedia('(min-width: 768px)').matches,
 
     form: {
       name: '',
