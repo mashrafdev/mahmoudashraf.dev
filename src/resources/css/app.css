@@ -24,6 +24,13 @@ html {
   scroll-padding-block-start: 6.5rem;
 }
 
+/* Keep focused guestbook fields clear of the sticky mobile preview/submit bar. */
+@media (max-width: 1023px) {
+  html:has(.guestbook-editor) {
+    scroll-padding-block-end: 6rem;
+  }
+}
+
 /* Keyboard-only skip link: hidden until focused. */
 .skip-link:where(:not(:focus, :active)) {
   position: absolute !important;

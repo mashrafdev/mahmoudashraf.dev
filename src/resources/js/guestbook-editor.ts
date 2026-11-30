@@ -95,9 +95,9 @@ Alpine.data('guestbookEditor', () => {
       });
     },
 
-    // The live preview starts collapsed on phones so it does not cover the
-    // message field; larger screens keep the existing side-by-side layout.
-    isPreviewVisible: window.matchMedia('(min-width: 768px)').matches,
+    // The live preview starts collapsed below the desktop sidebar layout so it
+    // never covers the message field; large screens keep it open by default.
+    isPreviewVisible: window.matchMedia('(min-width: 1024px)').matches,
 
     form: {
       name: '',
@@ -152,6 +152,17 @@ Alpine.data('guestbookEditor', () => {
     },
 
     togglePreviewVisibility() {
+      // Collapsing a scrollable preview can hide the focused element; return
+      // focus to the toggle so keyboard users are not dropped on <body>.
+      if (
+        this.isPreviewVisible &&
+        this.$el.querySelector('#guestbook-preview')?.contains(document.activeElement)
+      ) {
+        (
+          this.$el.querySelector('[aria-controls="guestbook-preview"]') as HTMLElement | null
+        )?.focus();
+      }
+
       this.isPreviewVisible = !this.isPreviewVisible;
     },
 
@@ -165,6 +176,11 @@ Alpine.data('guestbookEditor', () => {
       }
 
       previewMessage.innerHTML = await this.renderMarkdown(this.form.message);
+
+      // Code blocks scroll horizontally; make each one keyboard reachable.
+      previewMessage.querySelectorAll('pre').forEach(pre => {
+        pre.tabIndex = 0;
+      });
     },
 
     async renderMarkdown(md: string = '') {
