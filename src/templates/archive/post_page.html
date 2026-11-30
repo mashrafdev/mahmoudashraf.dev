@@ -101,7 +101,7 @@
         </div>
       </header>
 
-      <main class="flex-1 mt-6 sm:mt-8 space-y-12">
+      <div class="flex-1 mt-6 sm:mt-8 space-y-12">
         <div class="relative">
 
           {% if page.body.0.block_type == 'article' %}
@@ -307,7 +307,7 @@
             </section>
           {% endif %}
         {% endwith %}
-      </main>
+      </div>
 
       <footer class="bg-darker [&_a]:border-1! [&_a]:w-fit mt-8 border-t border-primary/20 p-4">
         {% with next_sibling=page.next_sibling prev_sibling=page.prev_sibling %}

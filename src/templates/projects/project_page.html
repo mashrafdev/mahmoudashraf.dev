@@ -52,7 +52,7 @@
         </div>
       </aside>
 
-      <main class="prose max-w-none text-base flex-1">
+      <div class="prose max-w-none text-base flex-1">
         {% for block in page.body %}
           {% if block.block_type == 'gallery' %}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 my-12">
@@ -69,7 +69,7 @@
             {% include_block block %}
           {% endif %}
         {% endfor %}
-      </main>
+      </div>
     </div>
   </article>
 {% endblock content %}
