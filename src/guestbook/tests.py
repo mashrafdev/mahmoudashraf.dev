@@ -1,9 +1,13 @@
+import re
 from importlib import import_module
 
 from django.apps import apps
-from django.test import TestCase, override_settings
+from django.template.loader import render_to_string
+from django.test import RequestFactory, TestCase, override_settings
+from django.urls import reverse
 from wagtail.models import Page, Site
 
+from src.guestbook.data import get_guestbook_editor_presets
 from src.guestbook.forms import GuestbookForm
 from src.guestbook.models import GuestbookFormPage, GuestbookIndexPage
 from src.home.models import HomePage
@@ -74,3 +78,40 @@ class GuestbookFormControlTests(TestCase):
         self.assertIn("form-option", html)
         self.assertIn("form-check", html)
         self.assertNotIn("focus:ring-accent/50", html)
+
+
+class GuestbookSubmitPlacementTests(TestCase):
+    def render_form_block(self):
+        request = RequestFactory().get("/guestbook/new/")
+        return render_to_string(
+            "blocks/guestbook_form_block.html",
+            {
+                "form": GuestbookForm(),
+                "guestbook_editor_presets": get_guestbook_editor_presets(),
+            },
+            request=request,
+        )
+
+    def test_desktop_submit_is_inside_the_form_and_mobile_submit_is_associated(self):
+        html = self.render_form_block()
+        form_match = re.search(r'<form\b[^>]*id="guestbook-form".*?</form>', html, re.DOTALL)
+        self.assertIsNotNone(form_match)
+        assert form_match is not None
+        form_html = form_match.group(0)
+
+        self.assertIn('id="guestbook-submit-button-desktop"', form_html)
+        self.assertNotIn('id="guestbook-submit-button"', form_html)
+        self.assertIn('form="guestbook-form"', html)
+        self.assertIn('id="guestbook-submit-button"', html)
+        self.assertNotIn('id="spinner"', html)
+
+    def test_invalid_htmx_submission_keeps_the_desktop_submit(self):
+        response = self.client.post(
+            reverse("guestbook"),
+            {"name": "", "emoji": "", "message": "", "style": "", "url": "", "radius": ""},
+            HTTP_HX_REQUEST="true",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'id="guestbook-submit-button-desktop"')
+        self.assertNotContains(response, 'id="guestbook-submit-button"')

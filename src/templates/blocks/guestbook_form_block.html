@@ -6,8 +6,8 @@
   <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start">
 
     <div class="min-w-0"
-         hx-disabled-elt="#guestbook-submit-button"
-         hx-indicator="#spinner">
+         hx-disabled-elt=".guestbook-submit"
+         hx-indicator=".guestbook-spinner">
       {% include "includes/guestbook_form.html" with form=form %}
 
       <noscript>
@@ -18,9 +18,10 @@
     </div>
 
     {% with guestbook_editor_presets.0 as default %}
-      {# Preview + submit travel together: a sticky sidebar on desktop, a compact bottom bar with a preview sheet on phones. #}
-      <aside class="sticky bottom-0 z-30 -mx-4 grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-t border-neutral-700 bg-darker px-4 py-2 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:-mx-6 sm:px-6 lg:sticky lg:top-28 lg:bottom-auto lg:z-10 lg:mx-0 lg:flex lg:flex-col lg:gap-3 lg:border lg:p-4 lg:shadow-xl"
-             aria-label="Live preview and submit">
+      {# Preview only on desktop; the compact bottom bar keeps the mobile
+         submit and preview sheet together, as fixed by C2. #}
+      <aside class="sticky bottom-0 z-30 -mx-4 grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-t border-neutral-700 bg-darker px-4 py-2 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:-mx-6 sm:px-6 lg:sticky lg:top-28 lg:bottom-auto lg:z-10 lg:mx-0 lg:flex lg:flex-col lg:gap-3 lg:border-0 lg:bg-transparent lg:p-0"
+             aria-label="Guestbook preview">
         <button @click="togglePreviewVisibility"
                 :aria-expanded="isPreviewVisible"
                 aria-controls="guestbook-preview"
@@ -70,11 +71,11 @@
           form="guestbook-form"
           size="md"
           type="submit"
-          class="order-3 w-fit min-h-12 lg:min-h-11 lg:self-end"
+          class="guestbook-submit order-3 w-fit min-h-12 lg:hidden"
           id="guestbook-submit-button"
           %}
           <span>Submit</span>
-          {% icon 'circle-notch' id="spinner" class="htmx-indicator animate-spin ht-5 w-5" %}
+          {% icon 'circle-notch' class="guestbook-spinner htmx-indicator animate-spin ht-5 w-5" %}
         {% endbutton %}
       </aside>
     {% endwith %}

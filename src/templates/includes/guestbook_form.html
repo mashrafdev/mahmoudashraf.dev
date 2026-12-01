@@ -1,3 +1,5 @@
+{% load base_tags button_tags %}
+
 <form id="guestbook-form"
       method="post"
       action="{% url 'guestbook' %}"
@@ -12,5 +14,19 @@
 
   <div class="grid grid-cols-3 gap-x-4 gap-y-6">
     {{ form }}
+  </div>
+
+  {# The desktop action stays inside the form so it follows the last field in
+     the tab order. The mobile bar repeats it outside the form for the sticky
+     action bar; only one of the two is visible at a time. #}
+  <div class="mt-6 hidden justify-end lg:flex">
+    {% button
+      type="submit"
+      class="guestbook-submit w-fit min-h-11"
+      id="guestbook-submit-button-desktop"
+      %}
+      <span>Submit</span>
+      {% icon 'circle-notch' class="guestbook-spinner htmx-indicator animate-spin ht-5 w-5" %}
+    {% endbutton %}
   </div>
 </form>
