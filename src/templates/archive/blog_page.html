@@ -16,15 +16,14 @@
 
     </header>
 
-    <ul class="h-feed max-w-3xl mx-auto divide-y divide-neutral-700 text-primary">
+    <ul class="h-feed surface-list max-w-3xl mx-auto text-primary">
       {% for post in posts %}
-        <li class="h-entry py-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
-          <div class="flex-1">
-            <a href="{% pageurl post %}"
-               class="u-url p-name hover:text-accent focus-visible:text-accent transition-colors font-medium rounded-sm focus-visible:outline-2 focus-visible:outline-accent-bright focus-visible:outline-offset-2">
+        <li class="h-entry surface-list-row">
+          <h2 class="surface-list-title">
+            <a href="{% pageurl post %}" class="u-url p-name surface-list-link">
               {{ post.title }}
             </a>
-          </div>
+          </h2>
 
           <div class="hidden">
             {% for tag in post.get_tags %}
@@ -32,7 +31,7 @@
             {% endfor %}
           </div>
 
-          <time class="dt-published text-secondary text-xs sm:text-sm whitespace-nowrap"
+          <time class="dt-published surface-list-meta"
                 datetime="{{ post.first_published_at|date:'c' }}">
             {{ post.first_published_at|date:"M d, Y" }}
           </time>

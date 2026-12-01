@@ -157,6 +157,65 @@ body {
     line-height: 1.5;
   }
 
+  /* Compact index tier: an intentionally dense, named list surface for archives
+     such as /blog/. Rows stay transparent, share one 1px divider and 16px inset,
+     and gain the same neutral row wash plus accent title on hover/focus. The
+     title link stretches across the row so the whole row is the hit area while
+     the accessible name remains the post title. */
+  .surface-list-row {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-inline: -1rem;
+    padding-block: 1rem;
+    padding-inline: 1rem;
+    border-block-end: 1px solid var(--color-neutral-800);
+    transition: background-color 200ms ease-out;
+  }
+
+  .surface-list-row:is(:hover, :focus-within) {
+    background-color: color-mix(in srgb, var(--color-neutral-800) 30%, transparent);
+  }
+
+  .surface-list-title {
+    min-inline-size: 0;
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    transition: color 200ms ease-out;
+  }
+
+  .surface-list-row:is(:hover, :focus-within) .surface-list-title {
+    color: var(--color-accent);
+  }
+
+  .surface-list-link::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+
+  .surface-list-meta {
+    flex: none;
+    color: var(--color-secondary);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 40rem) {
+    .surface-list-row {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+  }
+
   /* Webring cards use the compact surface tier: flat darker fill, one neutral
      border, square corners, and a 2px hover lift. The lift is opt-in motion. */
   .surface-webring {
@@ -200,6 +259,17 @@ body {
 :where(a:any-link):focus-visible {
   outline: 2px solid var(--color-accent-bright);
   outline-offset: 2px;
+}
+
+/* Compact-list rows move the focus ring from the stretched title link to the
+   full row, so keyboard focus matches the visible hover surface. */
+.surface-list-link:focus-visible {
+  outline: none;
+}
+
+.surface-list-row:focus-within {
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: -2px;
 }
 
 /* Controls use the same 2px accent outline as links and buttons. */
