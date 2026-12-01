@@ -25,7 +25,7 @@
         <button @click="togglePreviewVisibility"
                 :aria-expanded="isPreviewVisible"
                 aria-controls="guestbook-preview"
-                class="js-only order-1 flex min-h-12 min-w-0 items-center justify-between gap-2 text-left text-sm font-medium text-secondary transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent lg:min-h-11 lg:w-full lg:border-b lg:border-neutral-700 lg:pb-2">
+                class="js-only order-1 flex min-h-12 min-w-0 items-center justify-between gap-2 text-left text-sm font-medium text-primary transition hover:text-accent focus:outline-none focus-visible:text-accent focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent lg:min-h-11 lg:w-full lg:border-b lg:border-neutral-700 lg:pb-2">
           <span class="lg:hidden">Preview</span>
           <span class="hidden lg:inline">Live Preview</span>
           <span :class="previewToggleIconClass"
