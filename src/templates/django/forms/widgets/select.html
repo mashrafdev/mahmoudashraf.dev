@@ -1,5 +1,5 @@
 <div class="grid grid-cols-1">
-  <select class="col-start-1 row-start-1 w-full appearance-none bg-neutral-800 px-3 py-2 text-primary shadow-md border border-neutral-700 placeholder:text-secondary transition-colors focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/50 aria-invalid:border-red-500 aria-invalid:text-red-500 aria-invalid:placeholder:text-red-500/70 aria-invalid:focus:border-red-500 aria-invalid:focus:ring-red-500/50 {{ widget.attrs.class }}"
+  <select class="form-control form-select col-start-1 row-start-1 appearance-none aria-invalid:border-red-500 aria-invalid:text-red-500 aria-invalid:placeholder:text-red-500/70 {{ widget.attrs.class }}"
           name="{{ widget.name }}"
           {% include "django/forms/widgets/attrs.html" %}>
     {% for group_name, group_choices, group_index in widget.optgroups %}

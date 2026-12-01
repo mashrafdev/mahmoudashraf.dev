@@ -101,6 +101,8 @@ class SignupForm(AllauthSignupForm):
                 "style": (
                     "position:absolute;"
                     "width:1px;height:1px;"
+                    "min-width:0;max-width:1px;"
+                    "min-height:0;max-height:1px;"
                     "padding:0;margin:-1px;"
                     "overflow:hidden;"
                     "clip:rect(0,0,0,0);"

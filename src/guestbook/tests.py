@@ -4,6 +4,7 @@ from django.apps import apps
 from django.test import TestCase, override_settings
 from wagtail.models import Page, Site
 
+from src.guestbook.forms import GuestbookForm
 from src.guestbook.models import GuestbookFormPage, GuestbookIndexPage
 from src.home.models import HomePage
 
@@ -56,3 +57,20 @@ class PageTitleSmokeTests(TestCase):
             "<title>Sign the Guestbook — Mahmoud Ashraf</title>",
         )
         self.assertNotContains(guestbook_response, "<title>new")
+
+
+@override_settings(
+    STORAGES={
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    }
+)
+class GuestbookFormControlTests(TestCase):
+    def test_form_widgets_use_the_shared_control_primitive(self):
+        html = str(GuestbookForm())
+
+        self.assertIn("form-control", html)
+        self.assertIn("form-select", html)
+        self.assertIn("form-option", html)
+        self.assertIn("form-check", html)
+        self.assertNotIn("focus:ring-accent/50", html)

@@ -11,12 +11,112 @@ body {
   line-height: 1.5;
 }
 
+/* One geometry and one focus treatment for every form control. The border keeps
+   the existing neutral-500 step so the control edge stays at 3:1 against the
+   page; the accent-bright outline matches links and buttons. */
+:root {
+  --control-height: 2.875rem;
+  --control-padding-block: 0.625rem;
+  --control-padding-inline: 1rem;
+  --control-border: 1px solid var(--color-neutral-500);
+  --control-radius: 0;
+  --control-bg: var(--color-neutral-800);
+  --control-text: var(--color-primary);
+  --control-meta: var(--color-secondary);
+  --control-focus: var(--color-accent-bright);
+}
+
+@layer components {
+  .form-control {
+    display: block;
+    width: 100%;
+    min-height: var(--control-height);
+    padding: var(--control-padding-block) var(--control-padding-inline);
+    border: var(--control-border);
+    border-radius: var(--control-radius);
+    background-color: var(--control-bg);
+    color: var(--control-text);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    box-shadow: none;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .form-control::placeholder {
+    color: var(--control-meta);
+    opacity: 1;
+  }
+
+  .form-control:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  /* Reserve room for the custom chevron drawn by the select template. */
+  .form-select {
+    padding-inline-end: 2.5rem;
+  }
+
+  .form-check {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--color-accent);
+    border-radius: 0;
+    background-color: var(--control-bg);
+    box-shadow: none;
+  }
+
+  /* Radio/checkbox cards: the label is the single hit area and carries the
+     focus ring, so the native 20px control never becomes the only target. */
+  .form-option {
+    display: flex;
+    width: 100%;
+    min-height: var(--control-height);
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border: var(--control-border);
+    border-radius: var(--control-radius);
+    background-color: var(--color-dark);
+    color: var(--control-text);
+    cursor: pointer;
+    transition: border-color 150ms ease;
+  }
+
+  .form-option:hover,
+  .form-option:has(.form-check:checked) {
+    border-color: var(--color-accent);
+  }
+}
+
 /* Every link keeps a visible keyboard focus outline. This rule stays unlayered so
    utilities such as `focus:outline-none` cannot remove it. accent-bright exceeds
    the 3:1 non-text contrast requirement against the site's dark surfaces. */
 :where(a:any-link):focus-visible {
   outline: 2px solid var(--color-accent-bright);
   outline-offset: 2px;
+}
+
+/* Controls use the same 2px accent outline as links and buttons. */
+:where(.form-control, .form-check, .form-action):focus-visible {
+  outline: 2px solid var(--control-focus);
+  outline-offset: 2px;
+}
+
+/* The option label is the hit area, so move the focus ring from the small
+   native control to the whole card. */
+.form-option:has(.form-check:focus-visible) {
+  outline: 2px solid var(--control-focus);
+  outline-offset: 2px;
+}
+
+.form-option .form-check:focus-visible {
+  outline: none;
 }
 
 /* Keep fragment targets and focused elements clear of the sticky header. */

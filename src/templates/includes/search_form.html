@@ -4,14 +4,12 @@
       method="get"
       role="search"
       {% if type == "desktop" %}
-        aria-label="Primary site search"
-        class="w-full sm:w-auto flex items-stretch gap-2 sm:gap-3"
+        aria-label="Primary site search" class="w-full sm:w-auto flex items-stretch gap-2 sm:gap-3"
       {% else %}
-        aria-label="Mobile site search"
-        class="w-full flex items-stretch gap-1 sm:gap-2 mb-4"
+        aria-label="Mobile site search" class="w-full flex items-stretch gap-1 sm:gap-2 mb-4"
       {% endif %}>
 
-  <div class="flex-1 [&_input]:ht-10 [&_input]:w-full [&_input]:text-base
+  <div class="min-w-0 flex-1
               {% if type == 'desktop' %}
                 [&_input]:max-w-[20rem] [&_input]:sm:max-w-[24rem]
               {% endif %}">
@@ -21,7 +19,7 @@
     {% endwith %}
   </div>
 
-  {% button type="submit" variant="muted" size="sm" class="ht-10 px-3 sm:px-4" %}
+  {% button type="submit" variant="muted" size="sm" class="ht-[2.875rem] px-3 sm:px-4" %}
     {% icon "magnifying-glass" class="w-5 ht-5" %}
     <span class="sr-only">Search</span>
   {% endbutton %}
