@@ -1,0 +1,109 @@
+{% load base_tags wagtailimages_tags %}
+
+{% comment %}
+  One project card with two presentation variants:
+
+  - compact: text-only card for the projects index
+  - featured: media-led card for the featured-projects block
+
+  Both variants keep the same 24px content inset, title scale, summary, tech
+  chips, date treatment, CTA, surface edge, and hover vocabulary. The featured
+  variant only adds the media shell and the image overlay metadata.
+{% endcomment %}
+
+{% with card_variant=variant|default:"compact" %}
+  <a href="{{ project.url }}"
+     class="group project-card project-card--{{ card_variant }} flex ht-full w-full flex-col
+            {% if card_variant == 'featured' %}
+              surface-card surface-feature surface-feature--media overflow-hidden
+            {% else %}
+              surface-card surface-interactive
+            {% endif %}">
+
+    {% if card_variant == "featured" %}
+      <div class="relative ht-55 overflow-hidden bg-neutral-900 shrink-0">
+        {% if project.featured_image %}
+          {% image project.featured_image fill-800x450 class="w-full ht-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:scale-100 motion-reduce:transition-none" alt="" %}
+        {% endif %}
+
+        <div class="absolute inset-0 bg-linear-to-t from-darker via-transparent to-transparent opacity-60">
+        </div>
+
+        {% if project.project_type %}
+          <span class="absolute top-3 left-3 px-2.5 py-1 text-[11px] font-semibold font-mono uppercase tracking-wider bg-black/60 backdrop-blur-sm text-accent rounded border border-accent/20">
+            {{ project.project_type }}
+          </span>
+        {% endif %}
+
+        {% if project.client %}
+          <span class="absolute top-3 right-3 px-2.5 py-1 text-[11px] font-medium bg-black/60 backdrop-blur-sm text-white/80 rounded border border-white/10">
+            {{ project.client.name }}
+          </span>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="project-card__body flex grow flex-col gap-3
+                {% if card_variant == 'featured' %}
+                  p-6
+                {% endif %}">
+      {% if card_variant == "compact" and project.project_type %}
+        <p class="text-[11px] font-semibold font-mono uppercase tracking-wider text-accent">
+          {{ project.project_type }}
+        </p>
+      {% endif %}
+
+      <h3 class="project-card__title font-heading text-xl md:text-2xl font-bold text-primary group-hover:text-accent transition-colors duration-300 leading-snug line-clamp-2">
+        {{ project.title }}
+      </h3>
+
+      {% if card_variant == "featured" and project.role %}
+        <p class="text-xs font-mono text-secondary uppercase tracking-wide">
+          {{ project.role }}
+        </p>
+      {% endif %}
+
+      {% if project.short_description %}
+        <p class="project-card__summary text-sm text-secondary leading-relaxed line-clamp-4">
+          {{ project.short_description|truncatewords:20 }}
+        </p>
+      {% endif %}
+
+      {% with techs=project.technologies %}
+        {% if techs %}
+          <div class="project-card__tags flex flex-wrap gap-1.5">
+            {% for tech in techs|slice:":4" %}
+              <span class="project-card__tag inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium rounded-full bg-white/5 text-secondary border border-white/10 group-hover:border-accent/20 group-hover:text-primary transition-colors duration-300">
+                {{ tech.name }}
+              </span>
+            {% endfor %}
+            {% if techs|length > 4 %}
+              <span class="project-card__tag inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-full bg-white/5 text-secondary border border-white/10">
+                +{{ techs|length|add:"-4" }}
+              </span>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <div class="project-card__footer mt-auto flex items-center justify-between gap-4 border-t border-neutral-800 pt-4">
+        {% if project.start_date or project.end_date %}
+          <span class="project-card__date flex items-center gap-2 text-sm text-secondary">
+            {% icon "calendar-blank" class="w-4 ht-4 text-secondary" aria_hidden="true" %}
+            {% if project.start_date %}{{ project.start_date|date:"Y" }}{% endif %}
+            {% if project.end_date %}
+              – {{ project.end_date|date:"Y" }}
+            {% elif project.start_date %}
+              – Present
+            {% endif %}
+          </span>
+        {% endif %}
+
+        <span class="project-card__cta ml-auto flex items-center gap-1 text-xs font-semibold text-accent transition-colors duration-300 group-hover:text-accent-bright">
+          View Project
+          {% icon "arrow-square-out" class="w-3.5 ht-3.5" aria_hidden="true" %}
+        </span>
+      </div>
+    </div>
+  </a>
+{% endwith %}

@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% load base_tags %}
 
 {% block content %}
   <div class="flex-1 w-full bg-dark px-4 py-6 md:py-10 zigzag">
@@ -12,28 +11,7 @@
     <ul class="h-feed grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
       {% for project in projects %}
         <li class="flex">
-          <a href="{{ project.url }}"
-             class="group surface-card surface-interactive flex ht-full w-full flex-col gap-4">
-
-            <h3 class="text-xl font-bold font-heading text-primary group-hover:text-accent transition-colors duration-300">
-              {{ project.title }}
-            </h3>
-
-            <p class="text-sm text-secondary leading-relaxed line-clamp-4">
-              {{ project.short_description|truncatewords:20 }}
-            </p>
-
-            <div class="mt-auto pt-4 border-t border-neutral-800 flex items-center justify-between">
-              <span class="text-xs md:text-sm text-secondary flex items-center gap-2 group-hover:text-accent transition-colors duration-300">
-                {% icon "calendar-blank" class="w-4 ht-4 text-secondary group-hover:text-accent transition-colors duration-300" %}
-                {{ project.start_date|date:"Y" }}
-                {% if project.end_date %}
-                  – {{ project.end_date|date:"Y" }}
-                {% endif %}
-              </span>
-            </div>
-
-          </a>
+          {% include "projects/project_card.html" with project=project variant="compact" %}
         </li>
       {% endfor %}
     </ul>
