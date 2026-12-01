@@ -11,28 +11,26 @@
 
     <ul class="h-feed grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
       {% for project in projects %}
-        <li class="group">
+        <li class="flex">
           <a href="{{ project.url }}"
-             class="flex flex-col ht-full bg-darker shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 border-b-[3px] border-gradient-1 group-hover:border-gradient-2">
+             class="group surface-card surface-interactive flex ht-full w-full flex-col gap-4">
 
-            <div class="p-6 flex flex-col gap-4 ht-full">
-              <h3 class="text-xl font-bold font-heading text-primary group-hover:text-accent transition-colors duration-300">
-                {{ project.title }}
-              </h3>
+            <h3 class="text-xl font-bold font-heading text-primary group-hover:text-accent transition-colors duration-300">
+              {{ project.title }}
+            </h3>
 
-              <p class="text-sm text-secondary leading-relaxed line-clamp-4">
-                {{ project.short_description|truncatewords:20 }}
-              </p>
+            <p class="text-sm text-secondary leading-relaxed line-clamp-4">
+              {{ project.short_description|truncatewords:20 }}
+            </p>
 
-              <div class="mt-auto pt-4 border-t border-neutral-800 flex items-center justify-between">
-                <span class="text-xs md:text-sm text-secondary flex items-center gap-2 group-hover:text-accent transition-colors duration-300">
-                  {% icon "calendar-blank" class="w-4 ht-4 text-secondary group-hover:text-accent transition-colors duration-300" %}
-                  {{ project.start_date|date:"Y" }}
-                  {% if project.end_date %}
-                    – {{ project.end_date|date:"Y" }}
-                  {% endif %}
-                </span>
-              </div>
+            <div class="mt-auto pt-4 border-t border-neutral-800 flex items-center justify-between">
+              <span class="text-xs md:text-sm text-secondary flex items-center gap-2 group-hover:text-accent transition-colors duration-300">
+                {% icon "calendar-blank" class="w-4 ht-4 text-secondary group-hover:text-accent transition-colors duration-300" %}
+                {{ project.start_date|date:"Y" }}
+                {% if project.end_date %}
+                  – {{ project.end_date|date:"Y" }}
+                {% endif %}
+              </span>
             </div>
 
           </a>

@@ -24,6 +24,19 @@ body {
   --control-text: var(--color-primary);
   --control-meta: var(--color-secondary);
   --control-focus: var(--color-accent-bright);
+
+  /* One card surface contract. Standard, featured, feed, and webring cards
+     compose these values; the list and panel tiers keep their specialized
+     insets but share the same square radius and motion timing. */
+  --surface-card-bg: var(--color-darker);
+  --surface-card-border: 1px solid var(--color-neutral-800);
+  --surface-card-pad: 1.5rem;
+  --surface-card-pad-compact: 1rem 1.25rem;
+  --surface-radius: 0;
+  --surface-hover-lift: -0.125rem;
+  --surface-hover-duration: 200ms;
+  --surface-shadow-feature: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --surface-shadow-hover: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
 }
 
 @layer components {
@@ -91,6 +104,96 @@ body {
   .form-option:hover,
   .form-option:has(.form-check:checked) {
     border-color: var(--color-accent);
+  }
+
+  /* Standard card tier: flat darker fill, one neutral edge, square corners,
+     and the shared 24px inset. Media-led cards can remove the inset with
+     `surface-feature--media` and pad their content region instead. */
+  .surface-card {
+    padding: var(--surface-card-pad);
+    border: var(--surface-card-border);
+    border-radius: var(--surface-radius);
+    background-color: var(--surface-card-bg);
+    box-shadow: none;
+  }
+
+  .surface-feature--media {
+    padding: 0;
+  }
+
+  /* Featured tier: the standard card plus elevation and one 2px gradient
+     bottom edge. Hover uses the single lift/shadow vocabulary. */
+  .surface-feature {
+    position: relative;
+    box-shadow: var(--surface-shadow-feature);
+    transition: box-shadow var(--surface-hover-duration) ease-out;
+  }
+
+  .surface-feature:is(:hover, :focus-within) {
+    box-shadow: var(--surface-shadow-hover);
+  }
+
+  .surface-feature::after {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 2px;
+    content: '';
+    background-image: linear-gradient(
+      to right,
+      var(--color-gradient-1),
+      var(--color-gradient-2)
+    );
+    pointer-events: none;
+  }
+
+  /* Timeline/search tier: flat darker fill, a static 2px gradient left rail,
+     and the compact 16px/20px inset. No shadow and no border. */
+  .surface-feed {
+    position: relative;
+    padding: var(--surface-card-pad-compact);
+    border: 0;
+    border-radius: var(--surface-radius);
+    background-color: var(--surface-card-bg);
+    box-shadow: none;
+  }
+
+  .surface-feed::before {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 2px;
+    content: '';
+    background-image: linear-gradient(
+      to bottom,
+      var(--color-gradient-1),
+      var(--color-gradient-2)
+    );
+    pointer-events: none;
+  }
+
+  /* Clickable standard cards share the featured card's motion: a 2px lift and
+     one shadow step over 200ms. The shadow step remains for reduced motion. */
+  .surface-interactive {
+    transition: box-shadow var(--surface-hover-duration) ease-out;
+  }
+
+  .surface-interactive:is(:hover, :focus-within) {
+    box-shadow: var(--surface-shadow-hover);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .surface-interactive,
+    .surface-feature {
+      transition:
+        box-shadow var(--surface-hover-duration) ease-out,
+        translate var(--surface-hover-duration) ease-out;
+    }
+
+    .surface-feature:is(:hover, :focus-within),
+    .surface-interactive:is(:hover, :focus-within) {
+      translate: 0 var(--surface-hover-lift);
+    }
   }
 
   /* One panel tier for contact and every auth screen: a steady gradient fill,
@@ -224,9 +327,10 @@ body {
     align-items: center;
     gap: 0.25rem;
     padding: 0.75rem 1rem;
-    border: 1px solid var(--color-neutral-800);
-    background-color: var(--color-darker);
-    transition: border-color 200ms ease-out;
+    border: var(--surface-card-border);
+    border-radius: var(--surface-radius);
+    background-color: var(--surface-card-bg);
+    transition: border-color var(--surface-hover-duration) ease-out;
   }
 
   .surface-webring:is(:hover, :focus-within) {
@@ -243,8 +347,8 @@ body {
   @media (prefers-reduced-motion: no-preference) {
     .surface-webring {
       transition:
-        border-color 200ms ease-out,
-        translate 200ms ease-out;
+        border-color var(--surface-hover-duration) ease-out,
+        translate var(--surface-hover-duration) ease-out;
     }
 
     .surface-webring:is(:hover, :focus-within) {

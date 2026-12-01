@@ -16,11 +16,9 @@
       {% for post in posts %}
         {% for block in post.body %}
           <li class="break-inside-avoid mb-2">
-            <article class="h-entry mx-auto w-full shadow bg-gradient-to-b from-gradient-1 to-gradient-2 ps-[2px]">
-              <div class="flex flex-col py-2 px-4 bg-darker gap-2">
-                {% include "includes/feed_post_header.html" with post=post %}
-                {% include_block block with layout="compact" %}
-              </div>
+            <article class="h-entry surface-feed mx-auto flex w-full flex-col gap-2">
+              {% include "includes/feed_post_header.html" with post=post %}
+              {% include_block block with layout="compact" %}
             </article>
           </li>
         {% endfor %}

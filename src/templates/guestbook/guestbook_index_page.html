@@ -23,7 +23,7 @@
 
     <section class="mx-auto space-y-10">
       <ul class="columns-1 sm:columns-2 lg:columns-3 gap-6 px-2 sm:px-0">
-        <li class="ht-50 break-inside-avoid mb-6 p-6 flex flex-col justify-center items-center shadow-xl border border-neutral-700 bg-neutral-900 text-center hover:scale-[1.01] transition duration-150 ease-in-out">
+        <li class="ht-50 break-inside-avoid mb-6 surface-card flex flex-col justify-center items-center text-center">
           <div class="text-3xl mb-2">
             📝
           </div>
@@ -37,13 +37,11 @@
         </li>
 
         {% for entry in entries %}
-          <li class="prose break-inside-avoid mb-6 p-6 flex flex-col shadow-xl border
+          <li class="prose break-inside-avoid mb-6 surface-card flex flex-col
                      {% if entry.pinned %}
                        border-yellow-500
-                     {% else %}
-                       border-neutral-700
                      {% endif %}
-                     transition hover:scale-[1.01] duration-150 ease-in-out {{ entry.get_style_classes }} {{ entry.radius }}">
+                     {{ entry.get_style_classes }} {{ entry.radius }}">
             <div class="text-3xl">
               {{ entry.emoji|default:"✨" }}
             </div>

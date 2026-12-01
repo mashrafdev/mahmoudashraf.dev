@@ -1,3 +1,4 @@
+from django.template.loader import render_to_string
 from django.test import TestCase, override_settings
 from wagtail.models import Page, Site
 
@@ -57,3 +58,11 @@ class BlogArchiveSurfaceTests(TestCase):
         self.assertIn('class="u-url p-name surface-list-link"', html)
         self.assertIn('class="dt-published surface-list-meta"', html)
         self.assertNotIn("divide-y divide-neutral-700", html)
+
+    def test_featured_card_uses_the_shared_surface_recipe(self):
+        html = render_to_string("posts/blocks/article_compact.html", {"post": self.post})
+
+        self.assertIn("surface-card surface-feature", html)
+        self.assertNotIn("bg-darker shadow-lg", html)
+        self.assertNotIn("hover:-translate-y-[2px]", html)
+        self.assertNotIn("hover:bg-neutral-800/50", html)

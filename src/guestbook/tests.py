@@ -9,7 +9,7 @@ from wagtail.models import Page, Site
 
 from src.guestbook.data import get_guestbook_editor_presets
 from src.guestbook.forms import GuestbookForm
-from src.guestbook.models import GuestbookFormPage, GuestbookIndexPage
+from src.guestbook.models import Guestbook, GuestbookFormPage, GuestbookIndexPage
 from src.home.models import HomePage
 
 site_name_fix = import_module("src.base.migrations.0014_fix_site_name_typo")
@@ -115,3 +115,48 @@ class GuestbookSubmitPlacementTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'id="guestbook-submit-button-desktop"')
         self.assertNotContains(response, 'id="guestbook-submit-button"')
+
+
+@override_settings(
+    STORAGES={
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    }
+)
+class GuestbookCardSurfaceTests(TestCase):
+    """Guestbook cards use the standard surface without a hover scale."""
+
+    @classmethod
+    def setUpTestData(cls):
+        root = Page.get_first_root_node()
+
+        cls.home = HomePage(title="Home", slug="test-home", introduction="")
+        root.add_child(instance=cls.home)
+        cls.home.save_revision().publish()
+
+        site = Site.objects.get(is_default_site=True)
+        site.hostname = "testserver"
+        site.root_page = cls.home
+        site.site_name = "Mahmoud Ashraf"
+        site.save()
+
+        cls.guestbook = GuestbookIndexPage(title="Guestbook", slug="guestbook")
+        cls.home.add_child(instance=cls.guestbook)
+        cls.guestbook.save_revision().publish()
+
+        Guestbook.objects.create(
+            name="Visitor",
+            emoji="✨",
+            message="Hello!",
+            message_html="<p>Hello!</p>",
+            style=Guestbook.StylePreset.RETRO,
+            radius=Guestbook.BorderRadius.SLIGHT,
+        )
+
+    def test_guestbook_cards_use_the_standard_surface(self):
+        html = self.client.get("/guestbook/").content.decode()
+
+        self.assertIn("surface-card", html)
+        self.assertIn("bg-darker text-accent font-mono rounded", html)
+        self.assertNotIn("hover:scale-[1.01]", html)
+        self.assertNotIn("shadow-xl border border-neutral-700 bg-neutral-900", html)
