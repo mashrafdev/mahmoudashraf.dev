@@ -117,6 +117,40 @@ class NonWagtailMetadataTests(TestCase):
         "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
     }
 )
+class SharedSurfaceTests(TestCase):
+    """Contact and auth share one gradient panel instead of raw card recipes."""
+
+    @classmethod
+    def setUpTestData(cls):
+        root = Page.get_first_root_node()
+        home = HomePage(
+            title="Home",
+            slug="test-home",
+            introduction="",
+            body=[("contact_form", {"type": "form"})],
+        )
+        root.add_child(instance=home)
+        home.save_revision().publish()
+
+        site = Site.objects.get(is_default_site=True)
+        site.hostname = "testserver"
+        site.root_page = home
+        site.site_name = "Mahmoud Ashraf"
+        site.save()
+
+    def test_contact_form_uses_the_shared_panel_primitive(self):
+        html = self.client.get("/").content.decode()
+
+        self.assertIn('class="surface-panel w-full flex flex-col gap-6"', html)
+        self.assertNotIn("bg-gradient-to-br from-darker/90 to-dark/50", html)
+
+
+@override_settings(
+    STORAGES={
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    }
+)
 class FooterWebringBandTests(TestCase):
     """The footer webring band uses the shared footer heading and surface."""
 

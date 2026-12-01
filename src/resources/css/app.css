@@ -93,6 +93,59 @@ body {
     border-color: var(--color-accent);
   }
 
+  /* One panel tier for contact and every auth screen: a steady gradient fill,
+     a single neutral edge, square corners, and the same 24/32px inset. */
+  .surface-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 1.5rem;
+    border: 1px solid color-mix(in srgb, var(--color-neutral-800) 60%, transparent);
+    border-radius: 0;
+    background-image: linear-gradient(
+      to bottom right,
+      color-mix(in srgb, var(--color-darker) 90%, transparent),
+      color-mix(in srgb, var(--color-dark) 50%, transparent)
+    );
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    backdrop-filter: blur(4px);
+  }
+
+  @media (min-width: 40rem) {
+    .surface-panel {
+      padding: 2rem;
+    }
+  }
+
+  /* Provider sign-in is a square, dark secondary action rather than a light
+     third-party pill. The label and icon inherit one color so the hover and
+     focus states stay coherent. */
+  .social-provider {
+    display: inline-flex;
+    width: 100%;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid var(--color-neutral-700);
+    border-radius: 0;
+    background-color: var(--color-neutral-800);
+    color: var(--color-primary);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .social-provider:hover {
+    border-color: var(--color-accent);
+    background-color: var(--color-neutral-700);
+    color: var(--color-accent);
+  }
+
   /* Footer section headings share one size, face, and accent so the webring
      band reads as a footer row instead of an embedded widget. */
   .footer-heading {

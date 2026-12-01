@@ -8,10 +8,10 @@
 
 {% block content %}
   <div class="flex-1 w-full bg-dark px-4 py-8 sm:py-12 md:py-16 zigzag">
-    <div class="max-w-xl mx-auto px-6 py-8 sm:px-8 sm:py-10 space-y-6 text-primary">
+    <div class="surface-panel max-w-xl mx-auto text-primary space-y-6">
 
       {% if process == "connect" %}
-        <h2 class="text-2xl font-semibold">
+        <h2 class="text-3xl font-heading font-bold">
           {% blocktrans with provider.name as provider %}Connect {{ provider }}{% endblocktrans %}
         </h2>
         <p class="text-primary/80">
@@ -20,7 +20,7 @@
           {% endblocktrans %}
         </p>
       {% else %}
-        <h2 class="text-2xl font-semibold">
+        <h2 class="text-3xl font-heading font-bold">
           {% blocktrans with provider.name as provider %}Sign In via {{ provider }}{% endblocktrans %}
         </h2>
         <p class="text-primary/80">
