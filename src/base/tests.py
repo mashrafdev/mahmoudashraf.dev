@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from django.template import Context, Template
 from django.test import SimpleTestCase, TestCase, override_settings
 from wagtail.models import Page, Site
 from wagtail.rich_text import RichText
@@ -7,6 +8,41 @@ from wagtail.rich_text import RichText
 from src.base.blocks.text import HeadingBlock
 from src.base.models import Webring
 from src.home.models import HomePage
+
+
+class TouchTargetPrimitiveTests(SimpleTestCase):
+    """Interactive primitives keep the 44px comfort target without growing icons."""
+
+    def render(self, markup):
+        return Template(markup).render(Context({}))
+
+    def test_buttons_keep_a_44px_minimum_height(self):
+        html = self.render("{% load button_tags %}{% button %}Submit{% endbutton %}")
+
+        self.assertIn("min-h-11", html)
+
+    def test_icon_only_links_keep_a_44px_square_target(self):
+        html = self.render(
+            '{% load link_tags %}{% link href="/" icon="github" %}{% endlink %}'
+        )
+
+        self.assertIn("min-h-11 min-w-11", html)
+
+    def test_header_nav_variants_keep_a_44px_minimum_height(self):
+        for variant in ("nav", "nav_active", "auth"):
+            html = self.render(
+                '{% load link_tags %}'
+                f'{{% link href="/" variant="{variant}" %}}Link{{% endlink %}}'
+            )
+
+            self.assertIn("min-h-11", html, variant)
+
+    def test_footer_text_navigation_expands_on_coarse_pointers(self):
+        css = (Path(__file__).resolve().parents[2] / "src/resources/css/app.css").read_text()
+
+        self.assertIn(".footer-nav-link {", css)
+        self.assertIn("@media (pointer: coarse)", css)
+        self.assertIn("min-block-size: var(--target-size);", css)
 
 
 class HeadingBlockAnchorTests(SimpleTestCase):

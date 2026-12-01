@@ -15,8 +15,8 @@ LINK_CVA = cva(
         "variant": {
             "default": "text-primary hover:text-accent",
             "icon": "text-primary hover:text-accent",
-            "nav": "text-white hover:text-accent",
-            "nav_active": "text-accent",
+            "nav": "min-h-11 min-w-11 justify-center text-white hover:text-accent",
+            "nav_active": "min-h-11 min-w-11 justify-center text-accent",
             "breadcrumb": "h-breadcrumb text-secondary hover:text-accent hover:underline",
             "tag": (
                 "p-category inline-block rounded-full border border-primary/30 "
@@ -24,7 +24,7 @@ LINK_CVA = cva(
                 "transition-colors duration-200 hover:bg-accent hover:text-black"
             ),
             "auth": (
-                "inline-flex items-center justify-center gap-2 rounded-full "
+                "inline-flex min-h-11 items-center justify-center gap-2 rounded-full "
                 "border border-primary/20 "
                 "bg-transparent px-4 py-1.5 text-sm font-medium text-primary "
                 "hover:bg-accent hover:text-black transition-colors duration-200"
@@ -97,6 +97,11 @@ class LinkNode(template.Node):
 
         attrs["class"] = f"{cva_class} {user_classes}".strip()
         attrs["href"] = href
+
+        # Icon-only links are controls, not inline text: keep the icon size and
+        # give the target the 44px comfort area on every input type.
+        if is_icon_only:
+            attrs["class"] += " min-h-11 min-w-11 justify-center"
 
         if variant == "nav_active":
             attrs["aria-current"] = "page"

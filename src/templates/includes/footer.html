@@ -69,7 +69,7 @@
           <ul class="flex flex-wrap items-center gap-2 sm:gap-3 m-0 p-0 list-none">
             {% for social in settings.base.SiteSettings.social_links %}
               <li>
-                {% link rel="me" href=social.url class="u-url block text-stuble hover:text-accent focus-visible:text-accent transition-all duration-300 hover:scale-110 focus-visible:scale-110 p-2 sm:p-3 rounded-full hover:bg-neutral-800/50 focus-visible:bg-neutral-800/50" title=social.text %}
+                {% link rel="me" href=social.url class="u-url block text-stuble hover:text-accent focus-visible:text-accent transition-all duration-300 hover:scale-110 focus-visible:scale-110 p-3 rounded-full hover:bg-neutral-800/50 focus-visible:bg-neutral-800/50" title=social.text %}
                   {% icon social.icon class="w-5 h-5 sm:w-6 sm:h-6" aria_hidden="true" %}
                   <span class="sr-only">{{ social.text }}</span>
                 {% endlink %}
@@ -149,7 +149,7 @@
       </div>
 
       <div class="text-sm">
-        {% link href="#top" class="inline-flex items-center gap-2 font-medium text-stuble hover:text-accent focus-visible:text-accent transition-all duration-300 hover:-translate-y-0.5 focus-visible:-translate-y-0.5 group px-2 py-1" aria-label="Back to top of page" %}
+        {% link href="#top" class="inline-flex min-h-11 items-center gap-2 font-medium text-stuble hover:text-accent focus-visible:text-accent transition-all duration-300 hover:-translate-y-0.5 focus-visible:-translate-y-0.5 group px-2 py-1" aria-label="Back to top of page" %}
           Back to top
           {% icon "caret-up" class="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-1 group-focus-visible:-translate-y-1" %}
         {% endlink %}

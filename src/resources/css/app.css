@@ -18,6 +18,7 @@ body {
    the existing neutral-500 step so the control edge stays at 3:1 against the
    page; the accent-bright outline matches links and buttons. */
 :root {
+  --target-size: 2.75rem;
   --control-height: 2.875rem;
   --control-padding-block: 0.625rem;
   --control-padding-inline: 1rem;
@@ -286,6 +287,20 @@ body {
     border-color: var(--color-accent);
     background-color: var(--color-neutral-700);
     color: var(--color-accent);
+  }
+
+  /* Footer text navigation stays compact for fine pointers but grows to the
+     44px comfort target on touch screens, where fingertips are less precise. */
+  .footer-nav-link {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  @media (pointer: coarse) {
+    .footer-nav-link {
+      min-block-size: var(--target-size);
+      min-inline-size: var(--target-size);
+    }
   }
 
   /* Footer section headings share one size, face, and accent so the webring
