@@ -3,8 +3,11 @@
 @import './utils.css';
 @import './typography.css' layer(components);
 
+/* Content preset for the guestbook, not a surface. It uses the one brand
+   gradient but never carries an action or a chrome boundary. */
 .bg-sunset {
-  @apply bg-gradient-to-r from-gradient-1 to-gradient-2;
+  background-color: var(--color-brand-teal);
+  background-image: var(--gradient-brand);
 }
 
 body {
@@ -37,9 +40,53 @@ body {
   --surface-hover-duration: 200ms;
   --surface-shadow-feature: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --surface-shadow-hover: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+  /* One gradient contract. The teal→gold brand gradient is a static 2px
+     boundary, featured-card bottom edge, feed left rail, or the hero portrait
+     frame. It never indicates an action or changes direction on hover. The
+     only gradient fill is the neutral panel tier; solid accent carries
+     buttons, links, and tags. The guestbook "sunset" preset is content, not
+     chrome. `--in-oklab` keeps the interpolation smooth where supported and
+     leaves a valid sRGB gradient as the fallback. */
+  --in-oklab: ;
+  --gradient-edge-size: 2px;
+  --gradient-brand: linear-gradient(
+    to right var(--in-oklab),
+    var(--color-brand-teal),
+    var(--color-brand-gold)
+  );
+  --gradient-brand-block: linear-gradient(
+    to bottom var(--in-oklab),
+    var(--color-brand-teal),
+    var(--color-brand-gold)
+  );
+  --gradient-panel: linear-gradient(
+    to bottom right,
+    color-mix(in oklab, var(--color-darker) 90%, transparent),
+    color-mix(in oklab, var(--color-dark) 50%, transparent)
+  );
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
 }
 
 @layer components {
+  /* The shared 2px brand boundary used by the header and footer. The solid
+     fallback keeps a visible edge if gradients are unavailable. */
+  .gradient-boundary {
+    background-color: var(--color-brand-teal);
+    background-image: var(--gradient-brand);
+  }
+
+  /* The hero portrait's static brand frame. Decorative only; never interactive. */
+  .brand-frame {
+    background-color: var(--color-brand-teal);
+    background-image: var(--gradient-brand-block);
+  }
+
   .form-control {
     display: block;
     width: 100%;
@@ -137,13 +184,10 @@ body {
     position: absolute;
     inset-inline: 0;
     inset-block-end: 0;
-    block-size: 2px;
+    block-size: var(--gradient-edge-size);
     content: '';
-    background-image: linear-gradient(
-      to right,
-      var(--color-gradient-1),
-      var(--color-gradient-2)
-    );
+    background-color: var(--color-brand-teal);
+    background-image: var(--gradient-brand);
     pointer-events: none;
   }
 
@@ -162,13 +206,10 @@ body {
     position: absolute;
     inset-block: 0;
     inset-inline-start: 0;
-    inline-size: 2px;
+    inline-size: var(--gradient-edge-size);
     content: '';
-    background-image: linear-gradient(
-      to bottom,
-      var(--color-gradient-1),
-      var(--color-gradient-2)
-    );
+    background-color: var(--color-brand-teal);
+    background-image: var(--gradient-brand-block);
     pointer-events: none;
   }
 
@@ -196,19 +237,17 @@ body {
     }
   }
 
-  /* One panel tier for contact and every auth screen: a steady gradient fill,
-     a single neutral edge, square corners, and the same 24/32px inset. */
+  /* One panel tier for contact and every auth screen: the only gradient fill
+     on the site. A neutral darker→dark wash, one neutral edge, square corners,
+     and the same 24/32px inset. */
   .surface-panel {
     position: relative;
     overflow: hidden;
     padding: 1.5rem;
-    border: 1px solid color-mix(in srgb, var(--color-neutral-800) 60%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-neutral-800) 60%, transparent);
     border-radius: 0;
-    background-image: linear-gradient(
-      to bottom right,
-      color-mix(in srgb, var(--color-darker) 90%, transparent),
-      color-mix(in srgb, var(--color-dark) 50%, transparent)
-    );
+    background-color: var(--color-darker);
+    background-image: var(--gradient-panel);
     box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
     backdrop-filter: blur(4px);
   }
@@ -355,6 +394,27 @@ body {
       translate: 0 -0.125rem;
     }
   }
+
+  /* Gradients disappear in forced colors. Keep the 2px boundary and edge
+     visible with a system color, and let the panel fall back to Canvas. */
+  @media (forced-colors: active) {
+    .gradient-boundary,
+    .brand-frame {
+      background-image: none;
+      background-color: CanvasText;
+    }
+
+    .surface-feature::after,
+    .surface-feed::before {
+      background-image: none;
+      background-color: CanvasText;
+    }
+
+    .surface-panel {
+      background-image: none;
+      background-color: Canvas;
+    }
+  }
 }
 
 /* Every link keeps a visible keyboard focus outline. This rule stays unlayered so
@@ -479,8 +539,8 @@ html {
   --color-dark: #2d2d2d;
   --color-darker: #1a1a1a;
   --color-stuble: #b3b3b3;
-  --color-gradient-1: #16a085;
-  --color-gradient-2: #f4d03f;
+  --color-brand-teal: #16a085;
+  --color-brand-gold: #f4d03f;
   --color-accent-bright: #e5ff53;
   --color-white: #ffffff;
   --color-black: #000000;

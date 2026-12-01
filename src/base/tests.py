@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from django.test import SimpleTestCase, TestCase, override_settings
 from wagtail.models import Page, Site
 from wagtail.rich_text import RichText
@@ -143,6 +145,58 @@ class SharedSurfaceTests(TestCase):
 
         self.assertIn('class="surface-panel w-full flex flex-col gap-6"', html)
         self.assertNotIn("bg-gradient-to-br from-darker/90 to-dark/50", html)
+
+
+@override_settings(
+    STORAGES={
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    }
+)
+class GradientRuleTests(TestCase):
+    """The brand gradient is a static 2px edge, never an action or hover state."""
+
+    @classmethod
+    def setUpTestData(cls):
+        root = Page.get_first_root_node()
+        home = HomePage(
+            title="Home",
+            slug="test-home",
+            introduction="",
+            body=[("contact_form", {"type": "form"})],
+        )
+        root.add_child(instance=home)
+        home.save_revision().publish()
+
+        site = Site.objects.get(is_default_site=True)
+        site.hostname = "testserver"
+        site.root_page = home
+        site.site_name = "Mahmoud Ashraf"
+        site.save()
+
+    def test_header_and_footer_share_one_two_pixel_boundary(self):
+        html = self.client.get("/").content.decode()
+
+        self.assertIn("site-header__surface gradient-boundary pb-0.5 shadow", html)
+        self.assertIn("w-full h-0.5 gradient-boundary", html)
+        self.assertNotIn("from-gradient-1", html)
+        self.assertNotIn("to-gradient-2", html)
+        self.assertNotIn("bg-gradient-1", html)
+
+    def test_primary_action_uses_a_solid_brand_color(self):
+        html = self.client.get("/").content.decode()
+
+        self.assertIn("bg-brand-teal", html)
+        self.assertIn("surface-panel", html)
+
+    def test_gradient_contract_is_centralized(self):
+        css = (Path(__file__).resolve().parents[2] / "src/resources/css/app.css").read_text()
+
+        self.assertIn("--gradient-brand:", css)
+        self.assertIn("--gradient-brand-block:", css)
+        self.assertIn("--gradient-edge-size: 2px;", css)
+        self.assertNotIn("--color-gradient-1", css)
+        self.assertNotIn("--color-gradient-2", css)
 
 
 @override_settings(

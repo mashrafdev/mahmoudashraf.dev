@@ -2,7 +2,7 @@
 <footer class="zigzag relative bg-dark text-secondary overflow-hidden"
         role="contentinfo"
         aria-label="Site footer">
-  <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-gradient-1 to-gradient-2"
+  <div class="absolute top-0 left-0 w-full h-0.5 gradient-boundary"
        aria-hidden="true">
   </div>
 
@@ -14,7 +14,7 @@
         {% image avatar fill-150x150 as avatar_photo %}
 
         <div class="relative float-left mr-4 mb-8">
-          <div class="absolute -inset-1 bg-gradient-to-r from-accent to-gradient-1 rounded-full opacity-80 blur-sm animate-pulse">
+          <div class="absolute -inset-1 bg-accent rounded-full opacity-80 blur-sm animate-pulse">
           </div>
           <img src="{{ avatar_photo.full_url }}"
                width="{{ avatar_photo.width }}"

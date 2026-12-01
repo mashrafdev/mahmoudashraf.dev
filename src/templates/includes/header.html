@@ -1,10 +1,9 @@
 {% load wagtailcore_tags base_tags button_tags menu_tags %}
 
 {# The sticky element is also the scroll-state query container used by app.css. #}
-<header x-data="headerNav"
-        class="site-header sticky top-0 z-50 font-bold">
+<header x-data="headerNav" class="site-header sticky top-0 z-50 font-bold">
   {# A child surface receives the "stuck" shadow; container queries only style descendants. #}
-  <div class="site-header__surface bg-gradient-to-r from-gradient-1 to-gradient-2 pb-[2px] shadow">
+  <div class="site-header__surface gradient-boundary pb-0.5 shadow">
     <div class="w-full bg-dark">
       <div class="max-w-screen-xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
         <a href="{% slugurl 'home' %}"

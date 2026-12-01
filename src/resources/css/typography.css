@@ -42,7 +42,7 @@
 .prose-invert {
   --prose-body: var(--color-dark);
   --prose-headings: var(--color-darker);
-  --prose-links: var(--color-gradient-1);
+  --prose-links: var(--color-brand-teal);
   --prose-hr: var(--color-neutral-200);
   --prose-quotes: var(--color-neutral-600);
   --prose-quote-borders: var(--color-neutral-200);
