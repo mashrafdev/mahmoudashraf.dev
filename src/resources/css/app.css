@@ -92,6 +92,53 @@ body {
   .form-option:has(.form-check:checked) {
     border-color: var(--color-accent);
   }
+
+  /* Footer section headings share one size, face, and accent so the webring
+     band reads as a footer row instead of an embedded widget. */
+  .footer-heading {
+    color: var(--color-accent);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    line-height: 1.5;
+  }
+
+  /* Webring cards use the compact surface tier: flat darker fill, one neutral
+     border, square corners, and a 2px hover lift. The lift is opt-in motion. */
+  .surface-webring {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-neutral-800);
+    background-color: var(--color-darker);
+    transition: border-color 200ms ease-out;
+  }
+
+  .surface-webring:is(:hover, :focus-within) {
+    border-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
+  }
+
+  @media (min-width: 40rem) {
+    .surface-webring {
+      gap: 0.5rem;
+      padding: 0.875rem 1.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .surface-webring {
+      transition:
+        border-color 200ms ease-out,
+        translate 200ms ease-out;
+    }
+
+    .surface-webring:is(:hover, :focus-within) {
+      translate: 0 -0.125rem;
+    }
+  }
 }
 
 /* Every link keeps a visible keyboard focus outline. This rule stays unlayered so

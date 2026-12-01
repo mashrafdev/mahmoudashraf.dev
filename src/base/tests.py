@@ -3,6 +3,7 @@ from wagtail.models import Page, Site
 from wagtail.rich_text import RichText
 
 from src.base.blocks.text import HeadingBlock
+from src.base.models import Webring
 from src.home.models import HomePage
 
 
@@ -108,3 +109,46 @@ class NonWagtailMetadataTests(TestCase):
 
         self.assertEqual(html.count("<title>"), 1)
         self.assertIn("<title>Home — Mahmoud Ashraf</title>", html)
+
+
+@override_settings(
+    STORAGES={
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    }
+)
+class FooterWebringBandTests(TestCase):
+    """The footer webring band uses the shared footer heading and surface."""
+
+    @classmethod
+    def setUpTestData(cls):
+        root = Page.get_first_root_node()
+        home = HomePage(title="Home", slug="test-home", introduction="")
+        root.add_child(instance=home)
+        home.save_revision().publish()
+
+        site = Site.objects.get(is_default_site=True)
+        site.hostname = "testserver"
+        site.root_page = home
+        site.site_name = "Mahmoud Ashraf"
+        site.save()
+
+        Webring.objects.create(
+            title="Test Ring",
+            icon="🔗",
+            link="https://example.com/",
+            previous_link="https://example.com/previous",
+            next_link="https://example.com/next",
+        )
+
+    def test_footer_webring_band_uses_shared_footer_heading_and_surface(self):
+        html = self.client.get("/").content.decode()
+
+        self.assertIn('id="webrings-heading"', html)
+        self.assertIn("Webrings", html)
+        self.assertIn("Explore the independent web", html)
+        self.assertIn('class="footer-heading"', html)
+        self.assertIn('class="surface-webring"', html)
+        self.assertIn('aria-label="Previous site in Test Ring"', html)
+        self.assertIn('aria-label="Next site in Test Ring"', html)
+        self.assertIn("min-h-11 min-w-11", html)

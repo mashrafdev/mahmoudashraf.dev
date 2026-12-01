@@ -84,59 +84,50 @@
       {% flat_menu 'content-footer' template="includes/footer_menu.html" %}
     </div>
 
-    <section class="my-8 py-6 border-y border-neutral-800/60"
+    <section class="mt-12 border-t border-neutral-800/60 pt-8 pb-10"
              aria-labelledby="webrings-heading">
-      <div class="max-w-6xl mx-auto">
-        <div class="flex flex-col items-center gap-6">
-          <header class="text-center shrink-0">
-            <h3 id="webrings-heading"
-                class="font-heading font-bold text-xl text-primary tracking-wide">
-              IndieWeb Rings
-            </h3>
-            <p class="text-base text-stuble mt-1">
-              Explore the independent web
-            </p>
-          </header>
+      <header class="mb-5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <h3 id="webrings-heading" class="footer-heading">
+          Webrings
+        </h3>
+        <p class="text-sm text-stuble">
+          Explore the independent web
+        </p>
+      </header>
 
-          <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-            {% for webring in webrings %}
-              <article class="group relative flex items-center gap-4 border border-neutral-800/60 bg-gradient-to-br from-darker/90 to-dark/50 px-4 py-3 sm:px-5 sm:py-3.5 hover:border-accent/50 focus-within:border-accent/50 transition-all duration-500 hover:transform hover:-translate-y-1 focus-within:transform focus-within:-translate-y-1 backdrop-blur-sm overflow-hidden">
-                <div class="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-neutral-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                     aria-hidden="true">
-                </div>
+      <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {% for webring in webrings %}
+          <li class="h-full">
+            <article class="surface-webring"
+                     aria-labelledby="webring-{{ forloop.counter }}-title">
+              <div class="shrink-0 text-xl" aria-hidden="true">
+                {{ webring.icon }}
+              </div>
 
-                <div class="relative z-10 text-xl flex items-center justify-center shrink-0 group-hover:text-accent transition-colors duration-300"
-                     aria-hidden="true">
-                  {{ webring.icon }}
-                </div>
+              <a href="{{ webring.previous_link }}"
+                 class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-stuble transition-colors duration-200 hover:text-accent focus-visible:text-accent"
+                 title="Previous in {{ webring.title }}"
+                 aria-label="Previous site in {{ webring.title }}">{% icon "chevron-left" class="w-4 h-4" aria_hidden="true" %}</a>
 
-                <div class="relative z-10 flex items-center gap-4">
-                  <a href="{{ webring.previous_link }}"
-                     class="text-stuble hover:text-accent focus-visible:text-accent transition-colors duration-200 text-base p-1"
-                     title="Previous in {{ webring.title }}"
-                     aria-label="Previous site">{% icon "chevron-left" class="w-4" %}</a>
+              <a href="{{ webring.link }}"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 px-1 text-center text-sm font-medium text-primary transition-colors duration-200 hover:text-accent focus-visible:text-accent"
+                 aria-label="Visit {{ webring.title }} webring">
+                <span id="webring-{{ forloop.counter }}-title" class="min-w-0">{{ webring.title }}</span>
+                {% icon "arrow-square-out" class="w-3 h-3 shrink-0" aria_hidden="true" %}
+              </a>
 
-                  <a href="{{ webring.link }}"
-                     target="_blank"
-                     rel="noopener noreferrer"
-                     class="flex gap-2 items-center text-base font-medium text-primary hover:text-accent focus-visible:text-accent transition-colors duration-300 px-2 py-1"
-                     aria-label="Visit {{ webring.title }} webring">
-                    {{ webring.title }}
-                    {% icon "arrow-square-out" class="w-3" %}
-                  </a>
-
-                  <a href="{{ webring.next_link }}"
-                     class="text-stuble hover:text-accent focus-visible:text-accent transition-colors duration-200 text-base p-1"
-                     title="Next in {{ webring.title }}"
-                     aria-label="Next site">
-                    {% icon "chevron-right" class="w-4" %}
-                  </a>
-                </div>
-              </article>
-            {% endfor %}
-          </div>
-        </div>
-      </div>
+              <a href="{{ webring.next_link }}"
+                 class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-stuble transition-colors duration-200 hover:text-accent focus-visible:text-accent"
+                 title="Next in {{ webring.title }}"
+                 aria-label="Next site in {{ webring.title }}">
+                {% icon "chevron-right" class="w-4 h-4" aria_hidden="true" %}
+              </a>
+            </article>
+          </li>
+        {% endfor %}
+      </ul>
     </section>
 
     <div class="flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6 pt-4">
