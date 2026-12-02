@@ -6,14 +6,15 @@
 
   {% with post_type=post.body.0.block_type %}
     {% if post_type %}
-      <span class="feed-post-type">{{ post_type }}</span>
+      <span class="card-chip feed-post-type">{{ post_type }}</span>
     {% endif %}
   {% endwith %}
 
-  <a class="u-url text-sm text-secondary" href="{% pageurl post %}">
+  <a class="u-url card-meta" href="{% pageurl post %}">
     <time class="dt-published"
           datetime="{{ post.first_published_at|date:'c' }}">
-      {{ post.first_published_at|date:"F j, Y \\a\\t g:i A" }}
+      <span class="hidden sm:inline">{{ post.first_published_at|date:"M j, Y" }}</span>
+      <span class="sm:hidden">{{ post.first_published_at|date:"M j" }}</span>
     </time>
   </a>
 </header>

@@ -160,3 +160,11 @@ class GuestbookCardSurfaceTests(TestCase):
         self.assertIn("bg-darker text-accent font-mono rounded", html)
         self.assertNotIn("hover:scale-[1.01]", html)
         self.assertNotIn("shadow-xl border border-neutral-700 bg-neutral-900", html)
+
+    def test_guestbook_cards_use_the_shared_card_metadata(self):
+        html = self.client.get("/guestbook/").content.decode()
+
+        self.assertIn("card-title card-title--standard", html)
+        self.assertIn('class="card-meta font-medium"', html)
+        self.assertIn('class="block card-meta"', html)
+        self.assertRegex(html, r'<time class="block card-meta"[\s\S]*?</time>')

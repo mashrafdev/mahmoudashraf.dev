@@ -53,7 +53,7 @@
         </p>
       {% endif %}
 
-      <h3 class="project-card__title font-heading text-xl md:text-2xl font-bold text-primary group-hover:text-accent transition-colors duration-300 leading-snug line-clamp-2">
+      <h3 class="project-card__title card-title card-title--feature group-hover:text-accent leading-snug line-clamp-2">
         {{ project.title }}
       </h3>
 
@@ -64,7 +64,7 @@
       {% endif %}
 
       {% if project.short_description %}
-        <p class="project-card__summary text-sm text-secondary leading-relaxed line-clamp-4">
+        <p class="project-card__summary card-copy leading-relaxed line-clamp-4">
           {{ project.short_description|truncatewords:20 }}
         </p>
       {% endif %}
@@ -73,12 +73,12 @@
         {% if techs %}
           <div class="project-card__tags flex flex-wrap gap-1.5">
             {% for tech in techs|slice:":4" %}
-              <span class="project-card__tag inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium rounded-full bg-white/5 text-secondary border border-white/10 group-hover:border-accent/20 group-hover:text-primary transition-colors duration-300">
+              <span class="project-card__tag card-chip group-hover:border-accent/20 group-hover:text-primary">
                 {{ tech.name }}
               </span>
             {% endfor %}
             {% if techs|length > 4 %}
-              <span class="project-card__tag inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-full bg-white/5 text-secondary border border-white/10">
+              <span class="project-card__tag card-chip card-chip--muted">
                 +{{ techs|length|add:"-4" }}
               </span>
             {% endif %}
@@ -88,14 +88,26 @@
 
       <div class="project-card__footer mt-auto flex items-center justify-between gap-4 border-t border-neutral-800 pt-4">
         {% if project.start_date or project.end_date %}
-          <span class="project-card__date flex items-center gap-2 text-sm text-secondary">
-            {% icon "calendar-blank" class="w-4 ht-4 text-secondary" aria_hidden="true" %}
-            {% if project.start_date %}{{ project.start_date|date:"Y" }}{% endif %}
-            {% if project.end_date %}
-              – {{ project.end_date|date:"Y" }}
-            {% elif project.start_date %}
-              – Present
-            {% endif %}
+          <span class="project-card__date card-meta flex items-center gap-2">
+            {% icon "calendar-blank" class="w-4 ht-4" aria_hidden="true" %}
+            <span class="hidden sm:inline">
+              {% if project.start_date and project.end_date %}
+                {{ project.start_date|date:"M Y" }} – {{ project.end_date|date:"M Y" }}
+              {% elif project.start_date %}
+                {{ project.start_date|date:"M Y" }} – Present
+              {% else %}
+                {{ project.end_date|date:"M Y" }}
+              {% endif %}
+            </span>
+            <span class="sm:hidden">
+              {% if project.start_date and project.end_date %}
+                {{ project.start_date|date:"Y" }} – {{ project.end_date|date:"Y" }}
+              {% elif project.start_date %}
+                {{ project.start_date|date:"Y" }} – Present
+              {% else %}
+                {{ project.end_date|date:"Y" }}
+              {% endif %}
+            </span>
           </span>
         {% endif %}
 

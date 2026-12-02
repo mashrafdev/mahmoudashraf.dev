@@ -124,8 +124,15 @@ class FeedCardStructureTests(TestCase):
         response = self.client.get("/feed/")
         html = response.content.decode()
 
-        self.assertEqual(html.count('class="feed-post-type">note'), 1)
-        self.assertEqual(html.count('class="feed-post-type">like'), 1)
+        self.assertEqual(html.count('class="card-chip feed-post-type">note'), 1)
+        self.assertEqual(html.count('class="card-chip feed-post-type">like'), 1)
+
+    def test_feed_header_uses_the_shared_card_metadata_recipe(self):
+        response = self.client.get("/feed/")
+        html = response.content.decode()
+
+        self.assertIn('class="u-url card-meta"', html)
+        self.assertIn('class="card-chip feed-post-type"', html)
 
 
 class HeadingBlockAnchorTests(SimpleTestCase):

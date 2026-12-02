@@ -8,15 +8,15 @@
       </div>
     {% endif %}
 
-    <div class="flex-1 min-w-0 prose max-w-none">
+    <div class="flex-1 min-w-0">
       {% if post.title %}
-        <h2 class="p-name font-heading text-lg tracking-tight leading-snug mb-1">
+        <h2 class="p-name card-title card-title--compact mb-1">
           {{ post.title }}
         </h2>
       {% endif %}
 
       {% if value.summary %}
-        <p class="p-summary text-sm leading-relaxed text-secondary line-clamp-3">
+        <p class="p-summary card-copy line-clamp-3">
           {{ value.summary }}
         </p>
       {% endif %}

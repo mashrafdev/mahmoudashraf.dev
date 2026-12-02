@@ -12,7 +12,7 @@
   </div>
 
   {% if not post.body %}
-    <h2 class="p-name font-heading text-lg tracking-tight leading-snug">
+    <h2 class="p-name card-title card-title--compact">
       <a class="u-url text-primary transition-colors duration-200 hover:text-accent"
          href="{% pageurl post %}">{{ post.title }}</a>
     </h2>
@@ -21,7 +21,7 @@
   {% if post.body|length > 2 %}
     <a href="{% pageurl post %}"
        class="inline-flex min-h-11 items-center self-start text-sm font-medium text-accent transition-colors duration-200 hover:text-accent-bright">
-      See more<span class="sr-only"> from this {{ post.body.0.block_type }} posted {{ post.first_published_at|date:"F j, Y" }}</span>
+      See more<span class="sr-only"> from this {{ post.body.0.block_type }} posted {{ post.first_published_at|date:"M j, Y" }}</span>
     </a>
   {% endif %}
 </article>

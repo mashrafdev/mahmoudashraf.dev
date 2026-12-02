@@ -66,3 +66,9 @@ class BlogArchiveSurfaceTests(TestCase):
         self.assertNotIn("bg-darker shadow-lg", html)
         self.assertNotIn("hover:-translate-y-[2px]", html)
         self.assertNotIn("hover:bg-neutral-800/50", html)
+
+    def test_featured_card_uses_the_shared_type_scale_and_metadata(self):
+        html = render_to_string("posts/blocks/article_compact.html", {"post": self.post})
+
+        self.assertIn("card-title card-title--feature", html)
+        self.assertIn("card-meta", html)

@@ -18,24 +18,24 @@
     {% if post.get_tags %}
       <div class="flex flex-wrap gap-2 mb-3">
         {% for tag in post.get_tags|slice:":2" %}
-          <span class="rounded-full inline-block border border-primary/30 bg-primary/5 px-2.5 py-0.5 text-xs font-medium text-primary transition-colors duration-200">
+          <span class="card-chip">
             #{{ tag }}
           </span>
         {% endfor %}
         {% if post.get_tags|length > 2 %}
-          <span class="rounded-full inline-block border border-secondary/30 bg-secondary/5 px-2.5 py-0.5 text-xs font-medium text-secondary">
+          <span class="card-chip card-chip--muted">
             +{{ post.get_tags|length|add:"-2" }}
           </span>
         {% endif %}
       </div>
     {% endif %}
 
-    <h3 class="p-name font-heading text-xl md:text-2xl font-bold text-primary group-hover:text-accent line-clamp-2 overflow-hidden transition-colors duration-300 mb-3">
+    <h3 class="p-name card-title card-title--feature group-hover:text-accent line-clamp-2 mb-3">
       {{ post.title }}
     </h3>
 
     {% if post.summary %}
-      <p class="text-sm text-secondary line-clamp-3 mb-4 group-hover:text-primary transition-colors duration-300">
+      <p class="card-copy line-clamp-3 mb-4 group-hover:text-primary transition-colors duration-300">
         {{ post.summary|truncatewords:20 }}
       </p>
     {% endif %}
@@ -45,19 +45,19 @@
         <div class="flex items-center gap-2">
           {% with author=post.authors.0 %}
             {% if author.image %}
-              {% picture author.image format-{avif,webp,jpeg} width-32 height-32 alt=author.full_name class="w-6 ht-6 rounded-full md:w-8 md:ht-8 object-cover" %}
+              {% picture author.image format-{avif,webp,jpeg} width-32 height-32 alt=author.full_name class="w-6 ht-6 rounded-full object-cover" %}
             {% endif %}
-            <span class="text-xs md:text-sm font-medium text-secondary group-hover:text-accent transition-colors duration-300 truncate">
+            <span class="card-meta font-medium group-hover:text-accent transition-colors duration-300 truncate">
               {{ author.full_name }}
             </span>
           {% endwith %}
         </div>
       {% endif %}
 
-      <time class="dt-published text-xs md:text-sm text-secondary flex gap-1 items-center group-hover:text-accent transition-colors duration-300 flex-shrink-0"
+      <time class="dt-published card-meta flex gap-1 items-center group-hover:text-accent transition-colors duration-300 flex-shrink-0"
             datetime="{{ post.first_published_at|date:'c' }}">
-        {% icon "calendar-blank" class="w-3 ht-3 md:w-4 md:ht-4 text-secondary group-hover:text-accent transition-colors duration-300" %}
-        <span class="hidden sm:inline">{{ post.first_published_at|date:"F j, Y" }}</span>
+        {% icon "calendar-blank" class="w-4 ht-4 text-secondary group-hover:text-accent transition-colors duration-300" %}
+        <span class="hidden sm:inline">{{ post.first_published_at|date:"M j, Y" }}</span>
         <span class="sm:hidden">{{ post.first_published_at|date:"M j" }}</span>
       </time>
     </div>

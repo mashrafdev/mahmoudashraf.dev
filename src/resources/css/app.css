@@ -42,6 +42,22 @@ body {
   --surface-shadow-feature: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --surface-shadow-hover: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
 
+  /* One card type scale and metadata recipe. Feature cards use the 20/24px
+     scale; compact cards step down to 18px. The projects index stays on the
+     feature scale because it is the page's primary content (D3), and the blog
+     archive keeps its 18px/500 dense-list title (D5). */
+  --card-title-feature: 1.25rem;
+  --card-title-feature-wide: 1.5rem;
+  --card-title-standard: 1.25rem;
+  --card-title-compact: 1.125rem;
+  --card-title-line-height: 1.3;
+  --card-copy-size: 1rem;
+  --card-meta-size: 0.875rem;
+  --card-chip-size: 0.6875rem;
+  --card-chip-padding: 0.125rem 0.5rem;
+  --card-chip-border: 1px solid color-mix(in srgb, var(--color-primary) 30%, transparent);
+  --card-chip-bg: color-mix(in srgb, var(--color-primary) 5%, transparent);
+
   /* One gradient contract. The teal→gold brand gradient is a static 2px
      boundary, featured-card bottom edge, feed left rail, or the hero portrait
      frame. It never indicates an action or changes direction on hover. The
@@ -214,20 +230,85 @@ body {
     pointer-events: none;
   }
 
-  /* Microblog cards can share a timestamp, so the header names the post type
-     to keep two entries from reading as duplicate content. */
-  .feed-post-type {
+  /* One card title scale for feature, standard, and compact cards. The
+     template supplies line clamping and hover colour where the card is a link. */
+  .card-title {
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: var(--card-title-line-height);
+    overflow-wrap: anywhere;
+    transition: color var(--surface-hover-duration) ease-out;
+  }
+
+  .card-title--feature {
+    font-size: var(--card-title-feature);
+  }
+
+  .card-title--standard {
+    font-size: var(--card-title-standard);
+  }
+
+  .card-title--compact {
+    font-size: var(--card-title-compact);
+  }
+
+  @media (min-width: 48rem) {
+    .card-title--feature {
+      font-size: var(--card-title-feature-wide);
+    }
+  }
+
+  /* Card preview copy and metadata share one size/colour pair so a reader can
+     scan a blog, project, feed, search, or guestbook card the same way. */
+  .card-copy {
+    color: var(--color-secondary);
+    font-size: var(--card-copy-size);
+    line-height: 1.5;
+  }
+
+  .card-meta {
+    color: var(--color-secondary);
+    font-size: var(--card-meta-size);
+    line-height: 1.5;
+  }
+
+  /* One pill recipe for blog tags, project tech chips, and the feed type
+     label. Modifiers only change the colour, never the geometry. */
+  .card-chip {
     display: inline-flex;
     flex: none;
     align-items: center;
-    border: 1px solid color-mix(in srgb, var(--color-primary) 20%, transparent);
+    gap: 0.25rem;
+    border: var(--card-chip-border);
     border-radius: 999px;
-    padding: 0.125rem 0.5rem;
-    color: var(--color-secondary);
-    font-size: 0.6875rem;
+    padding: var(--card-chip-padding);
+    background-color: var(--card-chip-bg);
+    color: var(--color-primary);
+    font-size: var(--card-chip-size);
     font-weight: 500;
-    letter-spacing: 0.05em;
     line-height: 1.5;
+    white-space: nowrap;
+    transition:
+      border-color var(--surface-hover-duration) ease-out,
+      background-color var(--surface-hover-duration) ease-out,
+      color var(--surface-hover-duration) ease-out;
+  }
+
+  .card-chip--muted {
+    border-color: color-mix(in srgb, var(--color-secondary) 30%, transparent);
+    background-color: color-mix(in srgb, var(--color-secondary) 5%, transparent);
+    color: var(--color-secondary);
+  }
+
+  /* Microblog cards can share a timestamp, so the header names the post type
+     to keep two entries from reading as duplicate content. It composes the
+     shared chip geometry and only overlays the metadata colours. */
+  .feed-post-type {
+    border-color: color-mix(in srgb, var(--color-primary) 20%, transparent);
+    background-color: transparent;
+    color: var(--color-secondary);
+    letter-spacing: 0.05em;
     text-transform: uppercase;
   }
 

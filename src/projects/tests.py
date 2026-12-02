@@ -72,6 +72,9 @@ class ProjectCardSurfaceTests(TestCase):
         self.assertIn("Django", html)
         self.assertIn("project-card__cta", html)
         self.assertIn("View Project", html)
+        self.assertIn("card-title card-title--feature", html)
+        self.assertIn("card-copy", html)
+        self.assertIn("project-card__tag card-chip", html)
 
     def test_featured_block_uses_the_media_feature_surface(self):
         html = render_to_string("blocks/featured_projects_block.html", {"projects": [self.project]})
@@ -91,9 +94,8 @@ class ProjectCardSurfaceTests(TestCase):
         )
 
         shared_title = (
-            'class="project-card__title font-heading text-xl md:text-2xl font-bold '
-            'text-primary group-hover:text-accent transition-colors duration-300 '
-            'leading-snug line-clamp-2"'
+            'class="project-card__title card-title card-title--feature '
+            'group-hover:text-accent leading-snug line-clamp-2"'
         )
         self.assertIn(shared_title, compact)
         self.assertIn(shared_title, featured)

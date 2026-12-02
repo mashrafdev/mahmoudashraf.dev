@@ -27,7 +27,7 @@
           <div class="text-3xl mb-2">
             📝
           </div>
-          <p class="text-xl font-semibold mb-4 text-primary">
+          <p class="card-title card-title--standard mb-4">
             Want to leave a message?
           </p>
 
@@ -50,25 +50,27 @@
               {{ entry.message_html|safe }}
             </div>
 
-            <div class="self-end mt-3 text-sm text-right space-y-1">
+            <div class="self-end mt-3 text-right space-y-1">
               {% if entry.url %}
                 <a href="{{ entry.url }}"
-                   class="inline-flex items-center gap-1 underline"
+                   class="card-meta inline-flex items-center gap-1 font-medium underline"
                    target="_blank"
                    rel="noopener noreferrer">
                   — {{ entry.name }}
                   {% icon 'arrow-square-out' class="w-4 ht-4" %}
                 </a>
               {% else %}
-                <p>
+                <p class="card-meta font-medium">
                   — {{ entry.name }}
                 </p>
               {% endif %}
 
               {% if entry.created_at %}
-                <p class="text-xs">
-                  {{ entry.created_at|timesince }}
-                </p>
+                <time class="block card-meta"
+                      datetime="{{ entry.created_at|date:'c' }}"
+                      title="{{ entry.created_at|timesince }} ago">
+                  {{ entry.created_at|date:"M j, Y" }}
+                </time>
               {% endif %}
             </div>
           </li>
