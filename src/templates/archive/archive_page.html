@@ -33,13 +33,8 @@
     {% if posts %}
       <ul class="h-feed flex flex-col gap-10 md:gap-12">
         {% for post in posts %}
-          <li>
-            {% for block in post.body %}
-              <article class="h-entry surface-feed mx-auto flex max-w-3xl flex-col gap-2">
-                {% include "includes/feed_post_header.html" with post=post %}
-                {% include_block block with layout="preview" %}
-              </article>
-            {% endfor %}
+          <li class="mx-auto w-full max-w-3xl">
+            {% include "includes/feed_post_card.html" with post=post layout="preview" %}
           </li>
         {% endfor %}
       </ul>

@@ -45,6 +45,89 @@ class TouchTargetPrimitiveTests(SimpleTestCase):
         self.assertIn("min-block-size: var(--target-size);", css)
 
 
+@override_settings(
+    STORAGES={
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    }
+)
+class FeedCardStructureTests(TestCase):
+    """The feed renders one card per post, with its header and type label once."""
+
+    @classmethod
+    def setUpTestData(cls):
+        from django.utils import timezone
+
+        from src.likes.models import LikePage, LikesPageIndex
+        from src.notes.models import NotesPage, NotesPageIndex
+
+        root = Page.get_first_root_node()
+
+        cls.home = HomePage(title="Home", slug="test-home", introduction="")
+        root.add_child(instance=cls.home)
+        cls.home.save_revision().publish()
+
+        site = Site.objects.get(is_default_site=True)
+        site.hostname = "testserver"
+        site.root_page = cls.home
+        site.site_name = "Mahmoud Ashraf"
+        site.save()
+
+        published_at = timezone.now().replace(microsecond=0)
+
+        notes_index = NotesPageIndex(title="Notes", slug="notes", introduction="")
+        cls.home.add_child(instance=notes_index)
+        notes_index.save_revision().publish()
+
+        cls.note = NotesPage(
+            title="1719865462",
+            slug="multi-block-note",
+            first_published_at=published_at,
+            body=[
+                ("note", {"content": "<p>First block</p>"}),
+                ("note", {"content": "<p>Second block</p>"}),
+                ("note", {"content": "<p>Third block</p>"}),
+            ],
+        )
+        notes_index.add_child(instance=cls.note)
+        cls.note.save_revision().publish()
+
+        likes_index = LikesPageIndex(title="Likes", slug="likes", introduction="")
+        cls.home.add_child(instance=likes_index)
+        likes_index.save_revision().publish()
+
+        cls.like = LikePage(
+            title="1719865462",
+            slug="same-timestamp-like",
+            first_published_at=published_at,
+            body=[("like", {"like_of": "https://example.com", "title": "Example"})],
+        )
+        likes_index.add_child(instance=cls.like)
+        cls.like.save_revision().publish()
+
+    def test_one_card_per_post_keeps_the_header_once(self):
+        response = self.client.get("/feed/")
+        self.assertEqual(response.status_code, 200)
+        html = response.content.decode()
+
+        self.assertEqual(html.count('class="h-entry surface-feed'), 2)
+        self.assertEqual(
+            html.count('<header class="flex flex-wrap items-center gap-x-2 gap-y-1">'),
+            2,
+        )
+        self.assertIn("First block", html)
+        self.assertIn("Second block", html)
+        self.assertNotIn("Third block", html)
+        self.assertIn("See more", html)
+
+    def test_same_timestamp_posts_show_distinct_type_labels(self):
+        response = self.client.get("/feed/")
+        html = response.content.decode()
+
+        self.assertEqual(html.count('class="feed-post-type">note'), 1)
+        self.assertEqual(html.count('class="feed-post-type">like'), 1)
+
+
 class HeadingBlockAnchorTests(SimpleTestCase):
     """The heading anchor must be one link named by its visible text."""
 

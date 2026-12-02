@@ -14,14 +14,9 @@
 
     <ul class="h-feed columns-1 md:columns-2 md:gap-2">
       {% for post in posts %}
-        {% for block in post.body %}
-          <li class="break-inside-avoid mb-2">
-            <article class="h-entry surface-feed mx-auto flex w-full flex-col gap-2">
-              {% include "includes/feed_post_header.html" with post=post %}
-              {% include_block block with layout="compact" %}
-            </article>
-          </li>
-        {% endfor %}
+        <li class="break-inside-avoid mb-2">
+          {% include "includes/feed_post_card.html" with post=post layout="compact" %}
+        </li>
       {% endfor %}
     </ul>
   </div>

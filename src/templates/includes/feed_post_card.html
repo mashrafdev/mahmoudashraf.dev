@@ -1,0 +1,27 @@
+{% load wagtailcore_tags %}
+
+{% firstof layout "compact" as layout %}
+
+<article class="h-entry surface-feed flex w-full flex-col gap-3">
+  {% include "includes/feed_post_header.html" with post=post %}
+
+  <div class="flex flex-col gap-4">
+    {% for block in post.body|slice:":2" %}
+      {% include_block block with layout=layout %}
+    {% endfor %}
+  </div>
+
+  {% if not post.body %}
+    <h2 class="p-name font-heading text-lg tracking-tight leading-snug">
+      <a class="u-url text-primary transition-colors duration-200 hover:text-accent"
+         href="{% pageurl post %}">{{ post.title }}</a>
+    </h2>
+  {% endif %}
+
+  {% if post.body|length > 2 %}
+    <a href="{% pageurl post %}"
+       class="inline-flex min-h-11 items-center self-start text-sm font-medium text-accent transition-colors duration-200 hover:text-accent-bright">
+      See more<span class="sr-only"> from this {{ post.body.0.block_type }} posted {{ post.first_published_at|date:"F j, Y" }}</span>
+    </a>
+  {% endif %}
+</article>

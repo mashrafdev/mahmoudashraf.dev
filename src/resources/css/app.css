@@ -214,6 +214,23 @@ body {
     pointer-events: none;
   }
 
+  /* Microblog cards can share a timestamp, so the header names the post type
+     to keep two entries from reading as duplicate content. */
+  .feed-post-type {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 20%, transparent);
+    border-radius: 999px;
+    padding: 0.125rem 0.5rem;
+    color: var(--color-secondary);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
   /* Clickable standard cards share the featured card's motion: a 2px lift and
      one shadow step over 200ms. The shadow step remains for reduced motion. */
   .surface-interactive {

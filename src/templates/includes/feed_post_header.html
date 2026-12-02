@@ -1,8 +1,14 @@
 {% load link_tags %}
 {% load wagtailcore_tags %}
 
-<header class="flex items-center gap-1">
+<header class="flex flex-wrap items-center gap-x-2 gap-y-1">
   {% include "includes/authors.html" with authors=post.authors %}
+
+  {% with post_type=post.body.0.block_type %}
+    {% if post_type %}
+      <span class="feed-post-type">{{ post_type }}</span>
+    {% endif %}
+  {% endwith %}
 
   <a class="u-url text-sm text-secondary" href="{% pageurl post %}">
     <time class="dt-published"
